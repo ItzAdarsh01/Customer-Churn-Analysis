@@ -9,6 +9,7 @@ from sklearn.model_selection import train_test_split
 PROJECT_DIR = Path(__file__).resolve().parents[2]
 RAW_FILE = PROJECT_DIR / "data" / "raw" / "Telco-Customer-Churn.csv"
 PROCESSED_DIR = PROJECT_DIR / "data" / "processed"
+REPORT_FILE = PROJECT_DIR / "reports" / "metrics.json"  # written by churn.report
 
 TARGET = "Churn"  # the column we want to predict
 TEST_SIZE = 0.2  # keep 20% of customers for the final test

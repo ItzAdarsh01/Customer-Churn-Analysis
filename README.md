@@ -2,7 +2,7 @@
 
 An end-to-end project that estimates how likely a telecom customer is to leave (**churn**). It covers data cleaning, model comparison (classic machine learning and a small neural network), a REST API and a web dashboard.
 
-This is a learning project built on a public sample dataset. It runs locally and is not production-ready.
+This is a learning project built on a public sample dataset. It can run locally or be deployed as a demo, and it is not production-ready.
 
 ## Contents
 
@@ -11,6 +11,7 @@ This is a learning project built on a public sample dataset. It runs locally and
 - [Project structure](#project-structure)
 - [Setup](#setup)
 - [Running the application](#running-the-application)
+- [Deployment](#deployment)
 - [Project logic](#project-logic)
 - [Results](#results)
 - [API reference](#api-reference)
@@ -72,7 +73,8 @@ Customer_churn/
 │   ├── insights.py               # Explanations, what-if ideas, tenure curves
 │   └── report.py                 # Numbers for the Insights page
 ├── backend/
-│   └── main.py                   # FastAPI application
+│   ├── main.py                   # FastAPI application
+│   └── web.py                    # Deployment: serves the website and the API
 ├── frontend/
 │   ├── src/
 │   │   ├── main.jsx              # React entry point
@@ -88,7 +90,9 @@ Customer_churn/
 ├── reports/
 │   ├── figures/                  # Charts from the first notebook
 │   └── metrics.json              # Created by churn.report
-└── requirements.txt              # Python dependencies
+├── Dockerfile                    # Builds the deployment image
+├── requirements.txt              # Python dependencies for development
+└── requirements-deploy.txt       # Smaller list for the live app
 ```
 
 ---
@@ -228,6 +232,49 @@ To run the notebooks, open them in VS Code or another notebook editor and select
 
 ---
 
+## Deployment
+
+GitHub Pages cannot host this project on its own, because it serves only static files and this app needs a Python server.
+
+The `Dockerfile` creates **one service** that serves both the website and the API:
+
+1. It builds the React website.
+2. It installs the packages in `requirements-deploy.txt`. PyTorch is not included.
+3. It trains the model from the raw dataset.
+4. It starts `backend/web.py`, which serves the website at `/` and the API under `/api`.
+
+The Insights page uses the committed `reports/metrics.json`. If you change the data, features or model, run `churn.report` locally and commit the new file. Keep the package versions in the two requirements files the same.
+
+### Test the image locally
+
+This needs Docker.
+
+```powershell
+docker build -t churn-web .
+docker run --rm -p 8090:10000 churn-web
+```
+
+Open http://localhost:8090. The API documentation is at http://localhost:8090/api/docs.
+
+In a local test with a 512 MB memory limit, the container used about 137 MB after scoring the full dataset.
+
+### Deploy on Render
+
+1. Sign in to [Render](https://render.com) and create a new **Web Service**.
+2. Connect this GitHub repository, or enter its public URL.
+3. Set the branch to `main` and the language to **Docker**.
+4. Choose the **Free** instance type.
+5. Set the health check path to `/api/health` (optional).
+6. Create the service and wait for the build to finish.
+
+No environment variables are needed. The server reads the `PORT` variable if the host sets it.
+
+Free instances stop after a period without traffic, so the first request after that is slow. Check Render's current plan limits before relying on them.
+
+> The live app is public and has no authentication. Do not upload real customer data.
+
+---
+
 ## Project logic
 
 ### Overview
@@ -348,7 +395,7 @@ It is a feedforward artificial neural network (a **multi-layer perceptron**) wit
 
 For each batch, training does a forward pass, calculates the loss, finds the gradients with backpropagation and updates the weights.
 
-The neural network is used for **comparison only**. The API and dashboard do not use it for predictions. The backend still needs PyTorch installed, because it imports modules that depend on it.
+The neural network is used for **comparison only**. The API and dashboard do not use it for predictions, and the backend runs without PyTorch. PyTorch is needed to train the network and to run `churn.report`.
 
 ### 9. Choosing the final model
 
@@ -549,7 +596,7 @@ Its default values (a loss of ₹5,000, an offer cost of ₹200 and a 30% succes
 - Explanations and what-if results are not evidence of cause and effect.
 - There are no automated tests yet.
 - The API has no authentication or rate limiting. Do not expose it to the internet as it is.
-- There is no monitoring for changes in data or model performance, and no deployment configuration.
+- There is no monitoring for changes in data or model performance.
 
 ---
 

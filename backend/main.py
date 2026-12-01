@@ -8,13 +8,12 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field
 
-from churn.data import clean_data, load_data, split_data
+from churn.data import REPORT_FILE, clean_data, load_data, split_data
 from churn.features import split_features_target
 from churn.insights import average_inputs, explain, probabilities, tenure_curves, what_if
 from churn.predict import (
     ALL_FEATURES, EXAMPLE_CUSTOMER, allowed_values, find_problems, load_model, predict_churn,
 )
-from churn.report import REPORT_FILE
 from churn.train_final import THRESHOLD
 
 MAX_BATCH_ROWS = 10_000

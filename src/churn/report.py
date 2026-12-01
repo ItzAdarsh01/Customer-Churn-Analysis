@@ -9,14 +9,12 @@ import json
 import joblib
 import pandas as pd
 
-from churn.data import PROJECT_DIR, clean_data, load_data, split_data
+from churn.data import PROJECT_DIR, REPORT_FILE, clean_data, load_data, split_data
 from churn.evaluate import compute_metrics, cross_validated_probabilities
 from churn.features import split_features_target
 from churn.train_dl import cross_validate
 from churn.train_final import CHOSEN_MODEL, MODEL_FILE
 from churn.train_ml import build_models
-
-REPORT_FILE = PROJECT_DIR / "reports" / "metrics.json"
 
 
 def churn_by(table, column):

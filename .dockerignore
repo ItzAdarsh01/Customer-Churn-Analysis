@@ -1,0 +1,12 @@
+# The Dockerfile copies only what it needs. This keeps the rest out of the upload.
+.git
+.venv
+**/node_modules
+frontend/dist
+**/__pycache__
+models
+data/processed
+notebooks
+reports/figures
+.env
+.env.*
