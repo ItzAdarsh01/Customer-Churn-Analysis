@@ -588,20 +588,6 @@ Its default values (a loss of ₹5,000, an offer cost of ₹200 and a 30% succes
 
 ---
 
-## Limitations
-
-- The data is a public sample. The results may not apply to another company, market or time period.
-- About 44% of the churners in the test set were missed at the 50% threshold.
-- After `customerID` is removed, the data contains 22 repeated rows, and 7 test rows are identical to a training row.
-- No special handling of class imbalance, such as class weights or SMOTE, was tested.
-- Hyperparameter tuning was limited, and the probabilities were not checked for calibration.
-- Explanations and what-if results are not evidence of cause and effect.
-- There are no automated tests yet.
-- The API has no authentication or rate limiting. Do not expose it to the internet as it is.
-- There is no monitoring for changes in data or model performance.
-
----
-
 ## Troubleshooting
 
 | Problem | What to do |
