@@ -1,0 +1,25 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Frontend: installed packages and build output
+node_modules/
+frontend/dist/
+
+# Files that the code creates again (see README, "Setup")
+data/processed/
+models/
+
+# Secrets and local settings
+.env
+.env.*
+.claude/
+.vscode/
+
+# Operating system and logs
+.DS_Store
+Thumbs.db
+*.log

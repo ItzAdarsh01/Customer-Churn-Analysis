@@ -1,0 +1,21 @@
+# Data handling and charts
+numpy==2.5.5
+pandas==3.1.1
+matplotlib==3.11.2
+
+# Machine learning (joblib saves trained models)
+scikit-learn==1.9.1
+joblib==1.6.0
+
+# Deep learning (tested with the CPU build on Windows)
+torch==2.15.0
+
+# Web API and the server that runs it
+fastapi==0.165.0
+uvicorn==0.55.0
+
+# Development tools: notebooks and tests
+ipykernel==7.4.0
+nbformat==5.11.1
+nbclient==0.11.0
+pytest==9.2.0

@@ -1,0 +1,7 @@
+# Let Git handle line endings for text files
+* text=auto
+
+# Keep the raw dataset byte-for-byte, so its SHA256 in the README stays valid
+data/raw/*.csv -text
+
+*.png binary
