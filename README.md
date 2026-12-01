@@ -2,6 +2,8 @@
 
 An end-to-end project that estimates how likely a telecom customer is to leave (**churn**). It covers data cleaning, model comparison (classic machine learning and a small neural network), a REST API and a web dashboard.
 
+**Live demo:** https://customer-churn-analysis-pxjv.onrender.com/ ([API documentation](https://customer-churn-analysis-pxjv.onrender.com/api/docs)). It runs on a free hosting plan, so the first visit after a quiet period can take a while to load. Do not upload real customer data.
+
 This is a learning project built on a public sample dataset. It can run locally or be deployed as a demo, and it is not production-ready.
 
 ## Contents
